@@ -14,7 +14,7 @@ The LMIC code mostly runs in a background task that is created when the `TheThin
 
 The communication between the interrupt handler and the background task is implement with a queue (called *background queue* in the below figure). The same applies to the timer used to wait for the next scheduled job. So the background task either executes LMIC code or it waits for the next entry in the queue.
 
-![Communication](https://raw.githubusercontent.com/wiki/manuelbl/ttn-esp32/images/communication.svg?sanitize=true)
+![Communication](images/communication.svg?sanitize=true)
 
 In the figure, the term *app task* is used for the task that calls the *ttn-esp32* library, i.e. it's the caller's task. When it calls a *TheThingsNetwork* member function requiring several seconds (e.g. when sending a message), it will have to wait until the background task has completed its work. As part of the work, the background task might also wait for events (e.g. waiting until the RX window has expired or data is received).
 
