@@ -4,6 +4,6 @@
 
 * [Get Started](Get-Started)
 * [Supported boards and pin configurations](Boards-and-Pins)
-* Examples
-* API documentation
-* Technical insights
+* [Examples](Examples)
+* [API Documentation](API-Documentation)
+* [Technical Insights](Technical-Insights)
