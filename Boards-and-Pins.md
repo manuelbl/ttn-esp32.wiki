@@ -32,7 +32,7 @@ The default values should work fine:
 
 ## ttgo LoRa32 868MHz v2 (SX1276, with and without display)
 
-**Not verified yet / image to follow **
+*Not verified yet / image to follow*
 
 **PIN configuration**
 
@@ -44,7 +44,7 @@ The default values should work fine:
 #define TTN_PIN_SPI_MISO  19
 #define TTN_PIN_NSS       18
 #define TTN_PIN_RXTX      TTN_NOT_CONNECTED
-#define TTN_PIN_RST       1TTN_NOT_CONNECTED
+#define TTN_PIN_RST       TTN_NOT_CONNECTED
 #define TTN_PIN_DIO0      26
 #define TTN_PIN_DIO1      33
 ```
