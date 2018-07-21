@@ -107,7 +107,7 @@ Go to `main.cpp` and change the pin numbers where needed:
 #define TTN_PIN_DIO1      33
 ```
 
-See [Boards and Pins](../Boards-and-Pins) for the pin configuration of popular boards.
+See [Boards and Pins](Boards-and-Pins) for the pin configuration of popular boards.
 
 
 
