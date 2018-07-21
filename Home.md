@@ -6,4 +6,5 @@
 * [Supported boards and pin configurations](Boards-and-Pins)
 * [Examples](Examples)
 * [API Documentation](API-Documentation)
+* [Use of Resources](Use-of-Resources)
 * [Technical Insights](Technical-Insights)
