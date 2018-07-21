@@ -1,8 +1,11 @@
 These boards have been successfully tested with _ttn-esp32_. The pin configuration is shown below.
 
-## ttgo ESP32 SX1276 LoRa 868Mhz v1 (with and without display)
+
+## ttgo LoRa32 868MHz v1 (SX1276, with and without display)
 
 ![ttgo v1](images/ttgo_v1.jpg)
+
+The version 1 can be recognized by the metal WiFi antenna along the pins.
 
 **PIN configuration**
 
@@ -19,4 +22,38 @@ These boards have been successfully tested with _ttn-esp32_. The pin configurati
 #define TTN_PIN_DIO1      33
 ```
 
-The different ttgo versions can be easily distinugished by comparing the location and type of WiFi antenna. In this case, it's a metal antenna along the pins.
+**menuconfig**
+
+The default values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
+
+
+## ttgo LoRa32 868MHz v2 (SX1276, with and without display)
+
+**Not verified yet / image to follow **
+
+**PIN configuration**
+
+```
+#define TTN_SPI_HOST      HSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  5
+#define TTN_PIN_SPI_MOSI  27
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       18
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       1TTN_NOT_CONNECTED
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      33
+```
+
+Note: The DIO1 pin of the SX127x chip must be manually wired to pin 33 of the ESP32. Otherwise it will not work.
+
+**menuconfig**
+
+The default values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
