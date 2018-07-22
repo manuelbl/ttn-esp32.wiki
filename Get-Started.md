@@ -10,7 +10,7 @@ Download and unzip _ttn-esp32_ from https://github.com/manuelbl/ttn-esp32/archiv
 
 Copy the folder _examples/hello_world_ to a new location. _hello_world_ will be your first TTN project.
 
-Copy the entire _ttn-esp32_ folder into your _hello_world/components_ folder. (This might seem a bit strange as the _hello_world_ example is also part of the copied _ttn_esp32_ folder, and now there is an inner _hello_world_ somewhere within the outer _hello_world_. The inner one is just a template for new project and not directly used. See below for alternative setups.)
+Copy the entire _ttn-esp32_ folder into your _hello_world/components_ folder. (This might seem a bit strange as the _hello_world_ example is also part of the copied _ttn_esp32_ folder, and now there is an inner _hello_world_ somewhere within the outer _hello_world_. The inner one is just a template for new project and not directly used. See [Component Setup](Component-Setup) for alternative setups.)
 
 Your directories should now look like this:
 
