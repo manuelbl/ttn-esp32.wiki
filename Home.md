@@ -7,4 +7,5 @@
 * [Examples](Examples)
 * [API Documentation](API-Documentation)
 * [Use of Resources](Use-of-Resources)
+* [Component Setup](Component-Setup)
 * [Technical Details](Technical-Details)
