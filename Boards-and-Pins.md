@@ -24,10 +24,14 @@ The version 1 can be recognized by the metal WiFi antenna along the pins.
 
 **menuconfig**
 
-The default values should work fine:
+The default TTN values should work fine:
 
 - TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
 - SPI frequency: 10,000,000 (10 MHz)
+
+However, these boards usually have a XTAL frequency of 26 MHz (instead of the default 40 MHz). The correct XTAL frequency can be found on the oscillator chip on the back of the board between the pins 19 and SRT (a magnifying glass will be helpful). It needs to be set with `menuconfig` at *Component config* / *ESP-32 specific* / *Main XTAL frequency*
+
+![XTAL Frequency](images/xtal_freq.jpg)
 
 
 ## ttgo LoRa32 868MHz v2 (SX1276, with and without display)
