@@ -61,3 +61,34 @@ The default values should work fine:
 
 - TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
 - SPI frequency: 10,000,000 (10 MHz)
+
+
+## ttgo LoRa32 868MHz v2.1 (SX1276, with display)
+
+*Verified with a board that was marked:* T3_V1.5 20180523
+
+*image to follow*
+
+The v2.1 boards can be recognized by the bigger SMA antenna connector (instead of the tiny U.FL/IPX connector).
+
+**PIN configuration**
+
+```
+#define TTN_SPI_HOST      HSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  5
+#define TTN_PIN_SPI_MOSI  27
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       18
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       12
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      33
+```
+
+**menuconfig**
+
+The default values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
