@@ -65,9 +65,9 @@ The default values should work fine:
 
 ## ttgo LoRa32 868MHz v2.1 (SX1276, with display)
 
-*Verified with a board that was marked:* T3_V1.5 20180523
+*The below information has been verified with a board that was marked:* T3_V1.5 20180523. *Other versions of the v2.1 boards seem to exist.* *Also note that the RST pin of the shielded LoRa module (third one from top left) is not connected.*
 
-*image to follow*
+![ttgo ESP32 v2.1](images/ttgo_v21.jpg)
 
 The v2.1 boards can be recognized by the bigger SMA antenna connector (instead of the tiny U.FL/IPX connector).
 
@@ -81,7 +81,7 @@ The v2.1 boards can be recognized by the bigger SMA antenna connector (instead o
 #define TTN_PIN_SPI_MISO  19
 #define TTN_PIN_NSS       18
 #define TTN_PIN_RXTX      TTN_NOT_CONNECTED
-#define TTN_PIN_RST       12
+#define TTN_PIN_RST       TTN_NOT_CONNECTED
 #define TTN_PIN_DIO0      26
 #define TTN_PIN_DIO1      33
 ```
