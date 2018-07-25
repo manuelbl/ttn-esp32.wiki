@@ -3,9 +3,9 @@ These boards have been successfully tested with _ttn-esp32_. The pin configurati
 
 ## ttgo LoRa32 868MHz v1 (SX1276, with and without display)
 
-![ttgo v1](images/ttgo_v1.jpg)
+The version 1 boards can be recognized by the metal WiFi antenna along the pins.
 
-The version 1 can be recognized by the metal WiFi antenna along the pins.
+![ttgo v1](images/ttgo_v1.jpg)
 
 **PIN configuration**
 
@@ -65,11 +65,11 @@ The default values should work fine:
 
 ## ttgo LoRa32 868MHz v2.1 (SX1276, with display)
 
-*The below information has been verified with a board that was marked:* T3_V1.5 20180523. *Other versions of the v2.1 boards seem to exist.* *Also note that the RST pin of the shielded LoRa module (third one from top left) is not connected.*
+The v2.1 boards can be recognized by the bigger SMA antenna connector (instead of the tiny U.FL/IPX connector).
 
 ![ttgo ESP32 v2.1](images/ttgo_v21.jpg)
 
-The v2.1 boards can be recognized by the bigger SMA antenna connector (instead of the tiny U.FL/IPX connector).
+*The below information has been verified with a board that was marked:* T3_V1.5 20180523. *Other versions of the v2.1 boards seem to exist.* *Also note that the RST pin of the shielded LoRa module (third one from top left) is not connected.*
 
 **PIN configuration**
 
