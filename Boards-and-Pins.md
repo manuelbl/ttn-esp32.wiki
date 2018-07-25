@@ -36,7 +36,7 @@ However, these boards usually have a XTAL frequency of 26 MHz (instead of the de
 
 ## ttgo LoRa32 868MHz v2 (SX1276, with display)
 
-*Not verified yet / image to follow*
+*image to follow*
 
 **PIN configuration**
 
@@ -50,10 +50,10 @@ However, these boards usually have a XTAL frequency of 26 MHz (instead of the de
 #define TTN_PIN_RXTX      TTN_NOT_CONNECTED
 #define TTN_PIN_RST       TTN_NOT_CONNECTED
 #define TTN_PIN_DIO0      26
-#define TTN_PIN_DIO1      33
+#define TTN_PIN_DIO1      33 †
 ```
 
-Note: The DIO1 pin of the SX127x chip must be manually wired to pin 33 of the ESP32. Otherwise it will not work.
+† DIO1 of SX127x must be manually wired to a free GPIO of the ESP32. Otherwise it will not work. In the above configuration, GPIO 33 has been chosen. See this [LilyGO issue](https://github.com/LilyGO/TTGO-LORA32-V2.0/issues/3) for a pinout of the board. DIO1 (labelled *LoRa_DIO1*) and GPIOs can be found as pin holes (or as pins if pin headers have been soldered) on the long sides of the board.
 
 **menuconfig**
 
