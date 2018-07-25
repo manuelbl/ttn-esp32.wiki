@@ -1,4 +1,10 @@
-The below boards have been successfully tested with _ttn-esp32_. The pin configuration is shown for each one.
+These boards have been successfully tested with _ttn-esp32_:
+
+- [ttgo LoRa32 v1](#ttgo-lora32-868mhz-v1-sx1276-with-and-without-display)
+- [ttgo LoRa32 v2](#ttgo-lora32-868mhz-v2-sx1276-with-display)
+- [ttgo LoRa32 v2.1](#ttgo-lora32-868mhz-v21-sx1276-with-display)
+
+The pin configuration of each board is shown for each one.
 
 
 ## ttgo LoRa32 868MHz v1 (SX1276, with and without display)
