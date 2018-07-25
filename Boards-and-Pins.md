@@ -42,7 +42,9 @@ However, these boards usually have a XTAL frequency of 26 MHz (instead of the de
 
 ## ttgo LoRa32 868MHz v2 (SX1276, with display)
 
-*image to follow*
+Version 2 boards can be recognized by the improved placement of the metal WiFi antenna on the short side of the board while still retaining the tiny U.FL/IPEX connector.
+
+![TTGO LoRa32 v2](images/ttgo_v2.jgp)
 
 **PIN configuration**
 
