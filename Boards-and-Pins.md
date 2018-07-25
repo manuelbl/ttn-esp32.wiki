@@ -71,6 +71,9 @@ The v2.1 boards can be recognized by the bigger SMA antenna connector (instead o
 
 *The below information has been verified with a board that was marked:* T3_V1.5 20180523. *Other versions of the v2.1 boards seem to exist.* *Also note that the RST pin of the shielded LoRa module (third one from top left) is not connected.*
 
+![ttgo ESP32 v2.1](images/ttgo_v21_detail.jpg)
+
+
 **PIN configuration**
 
 ```
