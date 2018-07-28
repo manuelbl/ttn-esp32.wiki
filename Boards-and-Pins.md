@@ -103,3 +103,35 @@ The default values should work fine:
 
 - TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
 - SPI frequency: 10,000,000 (10 MHz)
+
+
+## heltec LoRa 32 868MHz (SX1276, with display)
+
+![ttgo v1](images/heltec.jpg)
+
+**PIN configuration**
+
+```
+#define TTN_SPI_HOST      HSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  5
+#define TTN_PIN_SPI_MOSI  27
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       18
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       14
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      33
+```
+
+**menuconfig**
+
+The default TTN values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
+
+However, these boards usually have a XTAL frequency of 26 MHz (instead of the default 40 MHz). The correct XTAL frequency can be found on the quartz on the back of the board between the pins 22 and RST (a magnifying glass will be helpful). The XTAL frequency needs to be set with `menuconfig` at *Component config* / *ESP-32 specific* / *Main XTAL frequency*
+
+![XTAL Frequency Heltec](images/heltec_xtal_freq.jpg)
+
