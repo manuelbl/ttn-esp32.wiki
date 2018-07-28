@@ -1,17 +1,18 @@
 These boards have been successfully tested with _ttn-esp32_:
 
-- [ttgo LoRa32 v1](#ttgo-lora32-868mhz-v1-sx1276-with-and-without-display)
-- [ttgo LoRa32 v2](#ttgo-lora32-868mhz-v2-sx1276-with-display)
-- [ttgo LoRa32 v2.1](#ttgo-lora32-868mhz-v21-sx1276-with-display)
+- [TTGO LoRa32 v1](#ttgo-lora32-868mhz-v1-sx1276-with-and-without-display)
+- [TTGO LoRa32 v2](#ttgo-lora32-868mhz-v2-sx1276-with-display)
+- [TTGO LoRa32 v2.1](#ttgo-lora32-868mhz-v21-sx1276-with-display)
+- [Heltec LoRa 32](#heltec-lora-32-868mhz-sx1276-with-display)
 
 The pin configuration of each board is shown for each one.
 
 
-## ttgo LoRa32 868MHz v1 (SX1276, with and without display)
+## TTGO LoRa32 868MHz v1 (SX1276, with and without display)
 
 Version 1 boards can be recognized by the metal WiFi antenna along the pins.
 
-![ttgo v1](images/ttgo_v1.jpg)
+![TTGO v1](images/ttgo_v1.jpg)
 
 **PIN configuration**
 
@@ -40,7 +41,7 @@ However, these boards usually have a XTAL frequency of 26 MHz (instead of the de
 ![XTAL Frequency](images/xtal_freq.jpg)
 
 
-## ttgo LoRa32 868MHz v2 (SX1276, with display)
+## TTGO LoRa32 868MHz v2 (SX1276, with display)
 
 Version 2 boards can be recognized by the improved placement of the metal WiFi antenna on the short side of the board while still retaining the tiny U.FL/IPEX connector.
 
@@ -71,7 +72,7 @@ The default values should work fine:
 - SPI frequency: 10,000,000 (10 MHz)
 
 
-## ttgo LoRa32 868MHz v2.1 (SX1276, with display)
+## TTGO LoRa32 868MHz v2.1 (SX1276, with display)
 
 The v2.1 boards can be recognized by the bigger SMA antenna connector (instead of the tiny U.FL/IPEX connector).
 
@@ -79,7 +80,7 @@ The v2.1 boards can be recognized by the bigger SMA antenna connector (instead o
 
 *The below information has been verified with a board that was marked:* T3_V1.5 20180523. *Other versions of the v2.1 boards seem to exist.* *Also note that the RST pin of the shielded LoRa module (third one from top left) is not connected.*
 
-![ttgo ESP32 v2.1](images/ttgo_v21_detail.jpg)
+![TTGO ESP32 v2.1](images/ttgo_v21_detail.jpg)
 
 
 **PIN configuration**
