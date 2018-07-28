@@ -51,6 +51,22 @@ The provided device EUI, app EUI and app key are saved in non-volatile memory. B
 * returns `false` if the provisioning failed
 
 
+## void **startProvisioningTask**()
+
+Start task that listens on configured UART for provisioning commands.
+
+Run `make menuconfig` to configure it.
+
+The commands and the task configuration are described in [AT Commands](AT-Commands).
+
+
+## void **waitForProvisioning**()
+
+Wait until the device EUI, app EUI and app key have been provisioned via the provisioning task.
+
+If device is already provisioned (stored data in NVS, call to `provision()` or call to `join(const char*, const char*, const char*)`, this function immediately returns.
+
+
 ## bool **join**()
 
 Activate the device using OTAA (over-the-air activation).

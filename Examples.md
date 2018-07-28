@@ -83,3 +83,53 @@ The callback function is installed in `app_main()`:
 ```cpp
 ttn.onMessage(messageReceived);
 ```
+
+
+
+# provision
+
+Addig the EUIs and keys to the source code is unfortunate:
+
+- Sensitive data might be put into a source code repository several people have access to
+- The same EUIs and keys might accidently be used on a second device and disrupting the communication of the first device
+- The source code needs to be changed and recompiled for each device
+
+As an alternative, `ttn-esp32` can run a background process that listens for AT commands. The EUIs and keys can then be provisions by AT commands. The example `provision` replaces the `ttn.provision...` line in the `hello_world` examples with:
+
+```cpp
+ttn.startProvisioningTask();
+
+ttn.waitForProvisioning();
+```
+
+The first line starts the background task, and the second one waits until the provisioning keys have been provided. It immediately returns, if keys are found in the non-volatile storage.
+
+Compared to the `hello_world` example, the `provision` example also removes the lines with the EUIs and keys.
+
+When you flash the device and start it for the first time, the following output appears:
+
+```
+# make flash monitor
+...
+I (273) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+I (463) ttn_hal: IO initialized
+I (473) ttn_hal: SPI initialized
+I (473) ttn_hal: Timer initialized
+I (513) uart: queue free spaces: 20
+I (513) ttn_prov: Provisioning task started
+```
+
+You can then set the EUIs and key via a AT commands:
+
+```
+AT+PROV=0123456789ABCDEF-0123456789ABCDEF-0123456789ABCDEF0123456789ABCDEF
+I (77513) ttn_prov: Dev and app EUI and app key saved in NVS storage
+I (77513) ttn: event EV_RESET
+OK
+I (78513) ttn: Device successfully provisioned
+Joining...
+I (78513) ttn: event EV_JOINING
+```
+
+The next time the device is started, it immediately join TTN and doesn't require any EUIs and keys anymore as they have been saved in NVS.

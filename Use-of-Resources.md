@@ -48,3 +48,14 @@ The TTN library uses interrupts to listen to changes on the DIO0 and DIO1 lines.
 ## Non-volatile storage
 
 Non-volatile storage (NVS) is used to store and retrieve the provisioned keys (device EUI, app EUI and app key). Before NVS is accessed, the driver must be initialized by calling `nvs_flash_init()`. Again, it is left to the caller of the library to do so.
+
+## UART
+
+The [provisioning background task](AT-Commands) uses one of the UARTs. It can be shared with other features sending output to the UART. However, it will grab and process all input.
+
+By running `make menuconfig` it can configured. In particular, it can be configured:
+
+- if it is enabled at all (if not, it's not even compiled)
+- which UART to use
+- if it should initialize the UART's baud rate and RX and TX pins or simply use the existing configuration
+- the baud rate, RX and TX pins if they should be initialized
