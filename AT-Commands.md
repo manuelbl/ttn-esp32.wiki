@@ -2,6 +2,8 @@ With the member function `TheThingsNetwork::startProvisioningTask()`, a provisio
 
 By using the provisioning task, the same software can be flashed to multiple device and each device can then be provisioned with unique EUIs and keys. Furthermore, the sensitive key is less likely to leak via the source code repository.
 
+See the [provision example](Examples#provision) for a code example.
+
 
 # Commands
 
