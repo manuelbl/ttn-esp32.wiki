@@ -94,7 +94,13 @@ Addig the EUIs and keys to the source code is unfortunate:
 - The same EUIs and keys might accidently be used on a second device and disrupting the communication of the first device
 - The source code needs to be changed and recompiled for each device
 
-As an alternative, `ttn-esp32` can run a background process that listens for AT commands. The EUIs and keys can then be provisions by AT commands. The example `provision` replaces the `ttn.provision...` line in the `hello_world` examples with:
+As an alternative, `ttn-esp32` can run a background process that listens for AT commands. The EUIs and keys can then be provisions by AT commands.
+
+The example can be found in GitHub at https://github.com/manuelbl/ttn-esp32/tree/master/examples/provision. The relevant code is in [`main.cpp`](https://github.com/manuelbl/ttn-esp32/blob/master/examples/provision/main/main.cpp).
+
+## Notable code
+
+Compared to the `hello_world` example, it replaces the `ttn.provision...` line in the  with:
 
 ```cpp
 ttn.startProvisioningTask();
