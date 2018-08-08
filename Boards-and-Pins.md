@@ -14,7 +14,7 @@ Version 1 boards can be recognized by the metal WiFi antenna along the pins.
 
 ![TTGO v1](images/ttgo_v1.jpg)
 
-**PIN configuration**
+**Pin configuration**
 
 ```
 #define TTN_SPI_HOST      HSPI_HOST
@@ -47,7 +47,7 @@ Version 2 boards can be recognized by the improved placement of the metal WiFi a
 
 ![TTGO LoRa32 v2](images/ttgo_v2.jpg)
 
-**PIN configuration**
+**Pin configuration**
 
 ```
 #define TTN_SPI_HOST      HSPI_HOST
@@ -83,7 +83,7 @@ The v2.1 boards can be recognized by the bigger SMA antenna connector (instead o
 ![TTGO ESP32 v2.1](images/ttgo_v21_detail.jpg)
 
 
-**PIN configuration**
+**Pin configuration**
 
 ```
 #define TTN_SPI_HOST      HSPI_HOST
@@ -110,7 +110,7 @@ The default values should work fine:
 
 ![ttgo v1](images/heltec.jpg)
 
-**PIN configuration**
+**Pin configuration**
 
 ```
 #define TTN_SPI_HOST      HSPI_HOST
@@ -135,4 +135,33 @@ The default TTN values should work fine:
 However, these boards usually have a XTAL frequency of 26 MHz (instead of the default 40 MHz). The correct XTAL frequency can be found on the quartz on the back of the board between the pins 22 and RST (a magnifying glass will be helpful). The XTAL frequency needs to be set with `menuconfig` at *Component config* / *ESP-32 specific* / *Main XTAL frequency*
 
 ![XTAL Frequency Heltec](images/heltec_xtal_freq.jpg)
+
+
+## Adafruit RFM95W 868 MHz breakout board (SX1276)
+
+![Adafruit RFM95W breakout board](images/adafruit_rfm95w_breakout.jpg)
+
+**PIN configuration**
+
+As the board needs to wired up, many different pin configurations are possible. This one has been successfully tested:
+
+```
+#define TTN_SPI_HOST      HSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  5
+#define TTN_PIN_SPI_MOSI  27
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       18
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       14
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      33
+```
+
+**menuconfig**
+
+The default TTN values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
 
