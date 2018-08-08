@@ -4,6 +4,7 @@ These boards have been successfully tested with _ttn-esp32_:
 - [TTGO LoRa32 v2](#ttgo-lora32-868mhz-v2-sx1276-with-display)
 - [TTGO LoRa32 v2.1](#ttgo-lora32-868mhz-v21-sx1276-with-display)
 - [Heltec LoRa 32](#heltec-lora-32-868mhz-sx1276-with-display)
+- [Adafruit RFM95 breakout board](#adafruit-rfm95w-868-mhz-breakout-board-sx1276)
 
 The pin configuration of each board is shown for each one.
 
@@ -139,11 +140,43 @@ However, these boards usually have a XTAL frequency of 26 MHz (instead of the de
 
 ## Adafruit RFM95W 868 MHz breakout board (SX1276)
 
+It's a breakout board with an RFM95W module:
+
 ![Adafruit RFM95W breakout board](images/adafruit_rfm95w_breakout.jpg)
 
 **PIN configuration**
 
-As the board needs to wired up, many different pin configurations are possible. This one has been successfully tested:
+As the board needs to be wired up, many different pin configurations are possible. This one has been successfully tested:
+
+```
+#define TTN_SPI_HOST      HSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  5
+#define TTN_PIN_SPI_MOSI  27
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       18
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       14
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      33
+```
+
+**menuconfig**
+
+The default TTN values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
+
+
+## Hope RFM95W 868 MHz module (SX1276)
+
+It's an inexpensive module for the SX1276 chip.
+
+
+**PIN configuration**
+
+As the module needs to be wired up, different pin configurations are possible. This one has been successfully tested:
 
 ```
 #define TTN_SPI_HOST      HSPI_HOST
