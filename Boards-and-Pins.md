@@ -191,6 +191,7 @@ As the module needs to be wired up, different pin configurations are possible. T
 #define TTN_PIN_DIO0      26
 #define TTN_PIN_DIO1      33
 ```
+Don't forget to connect some sort of antenna. A wire of half the wave length (17.2 cm for 868 MHz) works fine.
 
 **menuconfig**
 
