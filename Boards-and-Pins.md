@@ -5,6 +5,7 @@ These boards have been successfully tested with _ttn-esp32_:
 - [TTGO LoRa32 v2.1](#ttgo-lora32-868mhz-v21-sx1276-with-display)
 - [Heltec LoRa 32](#heltec-lora-32-868mhz-sx1276-with-display)
 - [Adafruit RFM95 breakout board](#adafruit-rfm95w-868-mhz-breakout-board-sx1276)
+- [Hope RFM95W module](#hope-rfm95w-868-mhz-module-sx1276)
 
 The pin configuration of each board is shown for each one.
 
