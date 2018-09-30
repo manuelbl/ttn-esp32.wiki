@@ -26,7 +26,7 @@ OK
 
 Displays the device's hardware EUI. The hardware EUI is a EUI that is generated from the device's MAC address by inserting `FF FE` into the middle of the MAC address. So the hardware EUI for a device with the MAC address `A0:B1:C2:01:02:03` would be `A0 B1 C2 FF FE 01 02 03`.
 
-The hardware EUI can be used as the device EUI (see `TheThingsNetwork::provisionWithMAC` and the AT command `AT+PROVQ=`.
+The hardware EUI can be used as the device EUI (see `TheThingsNetwork::provisionWithMAC` and the [AT command `AT+PROVQ=`](#atprovmkeys).
 
 The hardware EUI is displayed as hexadecimal data with the byte ordering the TTN console calls *MSB*. So it can simply be copied into the *Device EUI* entry field when registering or modifying a TTN device.
 
