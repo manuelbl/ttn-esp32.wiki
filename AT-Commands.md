@@ -22,9 +22,35 @@ OK
 ```
 
 
+## AT+HWEUI?
+
+Displays the device's hardware EUI. The hardware EUI is a EUI that is generated from the device's MAC address by inserting `FF FE` into the middle of the MAC address. So the hardware EUI for a device with the MAC address `A0:B1:C2:01:02:03` would be `A0 B1 C2 FF FE 01 02 03`.
+
+The hardware EUI can be used as the device EUI (see `TheThingsNetwork::provisionWithMAC` and the AT command `AT+PROVQ=`.
+
+The hardware EUI is displayed as hexadecimal data with the byte ordering the TTN console calls *MSB*. So it can simply be copied into the *Device EUI* entry field when registering or modifying a TTN device.
+
+```
+AT+HWEUI?
+D8A01DFFFE27E23B
+OK
+```
+
+
+
+## AT+MAC?
+
+Displays the device's ethernet MAC address (of the Wifi module).
+
+```
+AT+MAC?
+D8:A0:1D:27:E2:3B
+OK
+```
+
 ## AT+PROV?
 
-Displays the device EUI and application EUI that are currently being used. The format is `DDDDDDDDDDDDDD-AAAAAAAAAAAAAAAA-00000000000000000000000000000000` where `DD...DD` is the device EUI and `AA...AA` is the application EUI – both in 16 characters long in hexadecimal format. The `00...00` at the end is a placeholder for the appication key. It cannot be queried.
+Displays the device EUI and application EUI that are currently being used. The format is `DDDDDDDDDDDDDD-AAAAAAAAAAAAAAAA-00000000000000000000000000000000` where `DD...DD` is the device EUI and `AA...AA` is the application EUI – both in 16 characters long in hexadecimal format. The `00...00` at the end is a placeholder for the application key. It cannot be queried.
 
 ```
 AT+PROV?
@@ -35,12 +61,12 @@ OK
 
 ## AT+PROV=&lt;keys&gt;
 
-Set the device EUI, application EUI and application key and stores them in non-volatile storage. The format is `DDDDDDDDDDDDDD-AAAAAAAAAAAAAAAA-KKKKKKKKKKKKKKKKKKKKKKKK` where `DD...DD` is the device EUI, `AA...AA` is the application EUI and `KK...KK` is the application key. The EUIs are 16 characters of hexadecimal data, the application keys i32 characters of hexadecimal data.
+Set the device EUI, application EUI and application key and stores them in non-volatile storage. The format is `DDDDDDDDDDDDDD-AAAAAAAAAAAAAAAA-KKKKKKKKKKKKKKKKKKKKKKKK` where `DD...DD` is the device EUI, `AA...AA` is the application EUI and `KK...KK` is the application key. The EUIs are 16 characters of hexadecimal data, the application keys is 32 characters of hexadecimal data.
 
-The data is provided in MSB (most signification bit first) format, i.e. in the format it can be copied from the TTN console by clicking on the *Copy* icon.
+The data is provided in the same byte ordering the TTN console uses by default and calls *MSB*. So it can simply be copied by clicking on the *Copy* icon.
 
 ```
-AT+PROV=0123456789ABCDEF-0123456789ABCDEF-00000000000000000000000000000000
+AT+PROV=0123456789ABCDEF-0123456789ABCDEF-0123456789ABCDEF0123456789ABCDEF
 OK
 ```
 
@@ -48,6 +74,18 @@ Setting the EUIs and keys to all zeroes will reset the device to an unprovisione
 
 ```
 AT+PROV=0000000000000000-0000000000000000-00000000000000000000000000000000
+OK
+```
+
+
+## AT+PROVM=&lt;keys&gt;
+
+Set the device EUI, application EUI and application key and stores them in non-volatile storage. The format is `AAAAAAAAAAAAAAAA-KKKKKKKKKKKKKKKKKKKKKKKK` where `AA...AA` is the application EUI and `KK...KK` is the application key. The EUI is 16 characters of hexadecimal data, the application keys is 32 characters of hexadecimal data. The device EUI is generated from the device's MAC address (by inserted FF FE into the middle of the MAC address, e.g. the MAC address `A0:B1:C2:01:02:03` becomes the device EUI `A0 B1 C2 FF FE 01 02 03`).
+
+The data is provided in the same byte ordering the TTN console uses by default and calls *MSB*. So it can simply be copied by clicking on the *Copy* icon.
+
+```
+AT+PROVM=0123456789ABCDEF-0123456789ABCDEF0123456789ABCDEF
 OK
 ```
 
