@@ -27,9 +27,9 @@ hello_world/
 
 
 
-## Configure the frequency plan
+## Configure the frequency plan (region)
 
-The frequency plan must be configured according to your country and device. Currently, EU868 and US915 are supported.
+The region and frequency plan must be configured according to your country and device. Currently, EU868, US915, AU921, AS923 and IN866 are supported.
 
 From the _hello_world_ directory, run:
 
@@ -37,7 +37,7 @@ From the _hello_world_ directory, run:
 make menuconfig
 ```
 
-In the menu, select `Component config --->` and then select `The Things Network --->`. Now select `TTN LoRa frequency (none) --->` and choose the correct frequency plan. Then select `Exit` several times and confirm that the new configuration should be saved.
+In the menu, select `Component config --->` and then select `The Things Network --->`. Now select `TTN LoRa frequency / region (none) --->` and choose the correct frequency plan. Then select `Exit` several times and confirm that the new configuration should be saved.
 
 
 
