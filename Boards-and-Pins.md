@@ -144,7 +144,7 @@ However, these boards usually have a XTAL frequency of 26 MHz (instead of the de
 
 ## heltec LoRa 32 V2 868MHz (SX1276, with display)
 
-![heltec v2](images/heltec.jpg)
+![heltec v2](images/heltec_v2.jpg)
 
 **Pin configuration**
 
