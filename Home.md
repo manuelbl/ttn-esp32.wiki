@@ -3,6 +3,7 @@
 [The Things Network](https://www.thethingsnetwork.org/) device library for writing IoT apps for ESP32 using the [ESP-IDF framework](https://esp-idf.readthedocs.io/en/latest/).
 
 * [Get Started](Get-Started)
+* [Using PlatfomrIO](https://github.com/manuelbl/ttn-esp32/wiki/Using-PlatformIO)
 * [Supported boards and pin configurations](Boards-and-Pins)
 * [Examples](Examples)
 * [API Documentation](API-Documentation)
