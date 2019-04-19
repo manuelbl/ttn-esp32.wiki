@@ -140,7 +140,7 @@ As an example here's a working *platform.ini* file (for Europe / macOS):
     board = esp32dev
     framework = espidf
     lib_deps =
-        https://github.com/manuelbl/ttn-esp32.git#dev
+        https://github.com/manuelbl/ttn-esp32.git
     build_flags =
         -D CONFIG_TTN_LORA_FREQ_EU_868=y
         -D CONFIG_TTN_RADIO_SX1276_77_78_79=y
