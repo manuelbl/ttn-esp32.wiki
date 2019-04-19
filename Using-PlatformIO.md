@@ -119,6 +119,7 @@ If the AT commands should be enabled with custom settings, configure all of the 
 * `CONFIG_TTN_PROVISION_UART_TX_GPIO=1` (GPIO number for UART TX)
 * `CONFIG_TTN_PROVISION_UART_RX_GPIO=3` (GPIO number for UART RX)
 
+
 # 4. Create the main program
 
 Create a file called `main.cpp` in the folder `src` and copy the code from an example, e.g. the [main.cpp](https://github.com/manuelbl/ttn-esp32/blob/master/examples/hello_world/main/main.cpp) of the *hello world* example.
@@ -127,11 +128,32 @@ In the code, check the pin configuration around line 30. Many pin configurations
 
 Additionally, configure the device keys (around line 20). The comments mention where in the TTN console the values can be copied from.
 
-# 5. Compile and run
+
+# 5. Additional configuration
+
+If your board has a crystal (XTAL) frequency of 26 MHz instead of the more typical 40 MHz, then you need to make the following changes. The crystal frequency is usually only relevant if the ESP32 chip is soldered directly onto the board (instead of as a module in a metallic cage). It is printed on top of the crystal. The crystal is one of the bigger electronic components, has a metallic surface and is close to the ESP32 chip.
+
+In `src/sdkconfig.h`:
+
+Change:
+
+    #define CONFIG_ESP32_XTAL_FREQ_40 1
+    #define CONFIG_ESP32_XTAL_FREQ 40
+
+to:
+
+    #define CONFIG_ESP32_XTAL_FREQ_26 1
+    #define CONFIG_ESP32_XTAL_FREQ 26
+
+The two affected lines are not necessarily close together in the file.
+
+
+# 6. Compile and run
 
 Compile and run you program by clicking on the *arrow* button in the status bar of PlatformIO.
 
-# 6. Sample platform.ini file
+
+# 7. Sample platform.ini file
 
 As an example here's a working *platform.ini* file (for Europe / macOS):
 
