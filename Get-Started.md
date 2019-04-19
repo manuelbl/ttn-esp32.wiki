@@ -1,4 +1,4 @@
-The following guide assumes no particular IDE. It can be used with just a text editor and a terminal. If you are using [PlatformIO](https://platformio.org/) for IoT development, then see the separate guide [Using PlatfomrIO](https://github.com/manuelbl/ttn-esp32/wiki/Using-PlatformIO).
+The following guide assumes no particular IDE. It can be used with just a text editor and a terminal. If you are using [PlatformIO](https://platformio.org/) for IoT development, then see the separate guide [Using PlatformIO](https://github.com/manuelbl/ttn-esp32/wiki/Using-PlatformIO).
 
 ## Install the development environment
 
