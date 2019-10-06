@@ -3,6 +3,7 @@ These boards have been successfully tested with _ttn-esp32_:
 - [TTGO LoRa32 v1](#ttgo-lora32-868mhz-v1-sx1276-with-and-without-display)
 - [TTGO LoRa32 v2](#ttgo-lora32-868mhz-v2-sx1276-with-display)
 - [TTGO LoRa32 v2.1](#ttgo-lora32-868mhz-v21-sx1276-with-display)
+- [TTGO T-Beam](#ttgo-t-beam-sx1276-with-and-without-display-gps)
 - [Heltec LoRa 32](#heltec-lora-32-868mhz-sx1276-with-display)
 - [Heltec LoRa 32 V2](#heltec-lora-32-v2-868mhz-sx1276-with-display)
 - [Adafruit RFM95 breakout board](#adafruit-rfm95w-868-mhz-breakout-board-sx1276)
@@ -111,6 +112,35 @@ The default values should work fine:
 - SPI frequency: 10,000,000 (10 MHz)
 
 
+## TTGO T-Beam (SX1276, with and without display, GPS)
+
+Comprehensive board LoRa chip and GPS module.
+
+![ttgo T-Beam](images/ttgo_t_beam.jpg)
+
+**Pin configuration**
+
+```
+#define TTN_SPI_HOST      HSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  5
+#define TTN_PIN_SPI_MOSI  27
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       18
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       23
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      33
+```
+
+**menuconfig**
+
+The default values should work fine:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
+
+
 ## heltec LoRa 32 868MHz (SX1276, with display)
 
 ![heltec](images/heltec.jpg)
@@ -203,6 +233,8 @@ The default TTN values should work fine:
 ## Hope RFM95W 868 MHz module (SX1276)
 
 It's an inexpensive module for the SX1276 chip.
+
+![Hope RFM95W](images/hope_rfm95w.jpg)
 
 
 **PIN configuration**
