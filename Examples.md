@@ -1,6 +1,6 @@
 # hello_world
 
-`hello_world` is a simple example app that sends the message "Hello, world" every 30 seconds.
+`hello_world` is a simple example app that sends the message "Hello, world" every 30 seconds and displays received messages.
 
 It can be found in GitHub at https://github.com/manuelbl/ttn-esp32/tree/master/examples/hello_world. The relevant code is in [`main.cpp`](https://github.com/manuelbl/ttn-esp32/blob/master/examples/hello_world/main/main.cpp).
 
@@ -56,17 +56,13 @@ xTaskCreate(sendMessages, "send_messages", 1024 * 4, (void* )0, 3, NULL);
 
 The task sends a messages, waits 30 seconds and repeats forever.
 
+To receive messages, a callback function is registered in `app_main()`:
 
+```cpp
+ttn.onMessage(messageReceived);
+```
 
-# send_recv
-
-`send_recv` builds upon `hello_world` and additionally receives and prints messages. Messages are received in a short window after a message has been sent.
-
-The example can be found in GitHub at https://github.com/manuelbl/ttn-esp32/tree/master/examples/send_recv. The relevant code is in [`main.cpp`](https://github.com/manuelbl/ttn-esp32/blob/master/examples/send_recv/main/main.cpp).
-
-## Notable code
-
-In addition to the `hello_world` code, a callback function for received messages is implemented:
+The registered function prints the message:
 
 ```cpp
 void messageReceived(const uint8_t* message, size_t length, port_t port)
@@ -76,19 +72,13 @@ void messageReceived(const uint8_t* message, size_t length, port_t port)
         printf(" %02x", message[i]);
     printf("\n");
 }
+
 ```
-
-The callback function is installed in `app_main()`:
-
-```cpp
-ttn.onMessage(messageReceived);
-```
-
 
 
 # provision
 
-Addig the EUIs and keys to the source code is unfortunate:
+Adding the EUIs and keys to the source code is unfortunate:
 
 - Sensitive data might be put into a source code repository several people have access to
 - The same EUIs and keys might accidently be used on a second device and disrupting the communication of the first device
@@ -139,3 +129,51 @@ I (78513) ttn: event EV_JOINING
 ```
 
 The next time the device is started, it immediately join TTN and doesn't require any EUIs and keys anymore as they have been saved in NVS.
+
+
+
+# monitoring
+
+`monitoring` is a simple example app that prints the applied RF settings.
+
+It can be found in GitHub at https://github.com/manuelbl/ttn-esp32/tree/master/examples/monitoring. The relevant code is in [`main.cpp`](https://github.com/manuelbl/ttn-esp32/blob/master/examples/monitoring/main/main.cpp).
+
+## Notable code
+
+Every time a message has been sent, the RF settings for the transmission and the receive windows 1 and 2 are printed using the below functions:
+
+```cpp
+void printRFSettings(const char* window, const TTNRFSettings& settings)
+{
+    int bw = (1 << (static_cast<int>(settings.bandwidth) - 1)) * 125;
+    int sf = static_cast<int>(settings.spreadingFactor) + 5;
+
+    if (settings.spreadingFactor == kTTNSFNone)
+    {
+        printf("%s: not used\n", window);
+    }
+    else if (settings.spreadingFactor == kTTNFSK)
+    {
+        printf("%s: FSK, BW %dkHz, %d.%d MHz\n",
+                window, bw, settings.frequency / 1000000, (settings.frequency % 1000000 + 50000) / 100000);
+    }
+    else
+    {
+        printf("%s: SF%d, BW %dkHz, %d.%d MHz\n",
+                window, sf, bw, settings.frequency / 1000000, (settings.frequency % 1000000 + 50000) / 100000);
+    }
+}
+
+void printAllRFSettings()
+{
+    printRFSettings("TX ", ttn.txSettings());
+    printRFSettings("RX1", ttn.rx1Settings());
+    printRFSettings("RX2", ttn.rx2Settings());
+}
+```
+
+In addition, if a message has been received, the RSSI value is printed:
+
+```cpp
+printf("RSSI: %d dBm\n", ttn.rssi());
+```
