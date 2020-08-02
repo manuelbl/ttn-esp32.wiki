@@ -8,6 +8,7 @@ These boards have been successfully tested with _ttn-esp32_:
 - [Heltec LoRa 32 V2](#heltec-lora-32-v2-868mhz-sx1276-with-display)
 - [Adafruit RFM95 breakout board](#adafruit-rfm95w-868-mhz-breakout-board-sx1276)
 - [Hope RFM95W module](#hope-rfm95w-868-mhz-module-sx1276)
+- [Wemos D1 R32 / ESPDUINO-32 with Dragino LoRa shield](#wemos-d1-r32--espduino-32-with-dragino-lora-shield)
 
 The pin configuration of each board is shown for each one.
 
@@ -261,4 +262,36 @@ The default TTN values should work fine:
 
 - TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
 - SPI frequency: 10,000,000 (10 MHz)
+
+
+## Wemos D1 R32 / ESPDUINO-32 with Dragino LoRa shield
+
+The Wemos D1 R32 and ESPDUINO-32 are ESP-32 based boards in the format of an Arduino. Therefore, they can be used with Arduino shield and in particular with the Dragino LoRa shield:
+
+![Wemos D1 R32 Dragino LoRa shield](images/dragino_lora_shield.jpg)
+
+**PIN configuration**
+
+```
+#define TTN_SPI_HOST      VSPI_HOST
+#define TTN_SPI_DMA_CHAN  1
+#define TTN_PIN_SPI_SCLK  18
+#define TTN_PIN_SPI_MOSI  23
+#define TTN_PIN_SPI_MISO  19
+#define TTN_PIN_NSS       5
+#define TTN_PIN_RXTX      TTN_NOT_CONNECTED
+#define TTN_PIN_RST       13
+#define TTN_PIN_DIO0      26
+#define TTN_PIN_DIO1      27
+```
+Additionally, configure the jumpers on the shield as shown in the above image. 
+
+**menuconfig**
+
+For the reset pin, a special configuration is needed:
+
+- TTN radio chip: Semtech SX1276 / SX1277 / SX1278 / SX1279
+- SPI frequency: 10,000,000 (10 MHz)
+- Reset states (Toggle between low and high)
+
 
