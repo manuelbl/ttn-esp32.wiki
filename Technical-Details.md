@@ -12,15 +12,13 @@ For ease of use, it was also decided to use a C++ class (instead of a bunch of C
 
 The LMIC code mostly runs in a background task that is created when the `TheThingsNetwork` instance is initialized. It usually runs LMIC code when the DIO lines indicate an event or when a scheduled job is ready to be run.
 
-The communication between the interrupt handler and the background task is implement with a queue (called *background queue* in the below figure). The same applies to the timer used to wait for the next scheduled job. So the background task either executes LMIC code or it waits for the next entry in the queue.
+Interrupt handler communicate with the background task using task notifications. So do timers. So the background task either executes LMIC code or it waits for the next notification.
 
 ![Communication](https://raw.githubusercontent.com/wiki/manuelbl/ttn-esp32/images/communication.svg?sanitize=true)
 
-In the figure, the term *app task* is used for the task that calls the *ttn-esp32* library, i.e. it's the caller's task. When it calls a *TheThingsNetwork* member function requiring several seconds (e.g. when sending a message), it will have to wait until the background task has completed its work. As part of the work, the background task might also wait for events (e.g. waiting until the RX window has expired or data is received).
+In the figure, the term *caller task* is used for the task that calls the *ttn-esp32* library. If there is work to do, the *caller task* will use a task notification to wake up the background task and have it do LoRA work. The caller will wait until the background task has completed the work. As part of the work, the background task might also wait for events (e.g. waiting until the RX window has expired or data is received).
 
-Once the background task has completed the operation, it will post the status to a queue (the *caller queue* in the above figure). The *app task* implements the waiting as the waiting for the next element in the *caller queue*.
-
-The *ttn-esp32* library calls LMIC functions to start an operation directly from the *app task*. Because it's a different task from the background task, which is supposed to execute the operation, it needs to wake it up. This is achieved by putting an element into the backgroud task.
+Once the background task has completed the operation, it will post the status to a queue (the *caller queue* in the above figure). The *caller task* implements the waiting as the waiting for the next element in the *caller queue*.
 
 ## AES encryption
 
