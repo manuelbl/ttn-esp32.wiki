@@ -6,29 +6,33 @@ You have several options how to integrate _ttn-esp32_ as a component into your p
 That's the option presented on the [Get Started page](Get-Started):
 
 - Download _ttn-esp32_ as a zip file from https://github.com/manuelbl/ttn-esp32/archive/master.zip
-- Unzip the file
+- Unzip the file and rename the unpacked folder to _ttn-esp32_
 - Copy the _ttn-esp32_ folder into the _components_ folder of your project
 
 
 # Option 2: Download zip file and add it to *EXTRA_COMPONENT_DIRS*
 
-Instead of copying the contents of the zip file, you add it to the environment variable `EXTRA_COMPONENT_DIRS`. You can either set the variable system-wide, set it in the shell where you build your app or set it in the `Makefile`.
+Instead of copying the contents of the zip file, you add it to the build system variable `EXTRA_COMPONENT_DIRS` in `CMakeLists.txt`.
 
 - Download _ttn-esp32_ as a zip file from https://github.com/manuelbl/ttn-esp32/archive/master.zip
-- Unzip the file
-- Set the environment variable `EXTRA_COMPONENT_DIRS`
-   - Linux/MacOS shell: `export EXTRA_COMPONENT_DIRS=~/Documents/ttn-esp32`
-   - Makefile: `EXTRA_COMPONENT_DIRS := $(HOME)/Documents/ttn-esp32`
+- Unzip the file and rename the folder to _ttn-esp32_
+- Edit `CMakeLists.txt` in the root directory of your project so `EXTRA_COMPONENT_DIRS` includes the path to the downloaded folder:
+
+```
+list(APPEND EXTRA_COMPONENT_DIRS "/Users/me/Documents/ttn-esp32")
+```
 
 
 # Option 3: Clone the repository and add it to *EXTRA_COMPONENT_DIRS*
 
-Instead of downloading the zip file, you can clone the _ttn-esp32_ repository. That way, you can easily stay up-to-date with the latest enhancements and bug fixes. The _ttn-esp32_ is referenced by the environment variable `EXTRA_COMPONENT_DIRS`, which you can either set the variable system-wide, set it in the shell where you build your app or set it in the `Makefile`.
+Instead of downloading the zip file, you can clone the _ttn-esp32_ repository. That way, you can easily stay up-to-date with the latest enhancements and bug fixes. The _ttn-esp32_ is referenced by the build system variable `EXTRA_COMPONENT_DIRS` in `CMakeLists.txt`.
 
 - `git clone https://github.com/manuelbl/ttn-esp32.git`
-- Set the environment variable `EXTRA_COMPONENT_DIRS`
-   - Linux/MacOS shell: `export EXTRA_COMPONENT_DIRS=~/Documents/ttn-esp32`
-   - Makefile: `EXTRA_COMPONENT_DIRS := $(HOME)/Documents/ttn-esp32`
+- Edit `CMakeLists.txt` in the root directory of your project so `EXTRA_COMPONENT_DIRS` includes the path to the downloaded folder:
+
+```
+list(APPEND EXTRA_COMPONENT_DIRS "/Users/me/Documents/ttn-esp32")
+```
 
 
 # Option 4: Add it as a git submodule
