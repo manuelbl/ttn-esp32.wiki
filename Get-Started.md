@@ -2,7 +2,7 @@ The following guide assumes no particular IDE. It can be used with just a text e
 
 ## Install the development environment
 
-Install the ESP-IDF framework and toolchain if you haven't done so yet. See [ESP-IDF Programming Guide – Get Started](https://esp-idf.readthedocs.io/en/latest/get-started/)
+Install the ESP-IDF framework and toolchain if you haven't done so yet. See [ESP-IDF Programming Guide – Get Started](https://docs.espressif.com/projects/esp-idf/en/stable/get-started/index.html)
 
 
 
@@ -12,34 +12,43 @@ Download and unzip _ttn-esp32_ from https://github.com/manuelbl/ttn-esp32/archiv
 
 Copy the folder _examples/hello_world_ to a new location. _hello_world_ will be your first TTN project.
 
-Copy the entire _ttn-esp32_ folder into your _hello_world/components_ folder. (This might seem a bit strange as the _hello_world_ example is also part of the copied _ttn_esp32_ folder, and now there is an inner _hello_world_ somewhere within the outer _hello_world_. The inner one is just a template for new project and not directly used. See [Component Setup](Component-Setup) for alternative setups.)
+Create a folder _components_ within _hello_world_ and copy the entire _ttn-esp32_ folder into your _hello_world/components_ folder. (This might seem a bit strange as the _hello_world_ example is also part of the copied _ttn_esp32_ folder, and now there is an inner _hello_world_ somewhere within the outer _hello_world_. The inner one is just a template for new project and not directly used. See [Component Setup](Component-Setup) for alternative setups.)
 
 Your directories should now look like this:
 
 ```
 hello_world/
++- CMakeLists.txt
 +- components/
 |  +- ttn-esp32
 |     +- ...
 +- main/
+|   - CMakeLists.txt
 |   - component.mk
 |   - main.cpp
 +- Makefile     
 ```
 
+In _CMakeLists.txt_ (in _hello_world_ folder, not sub folder), comment the following line:
+
+```
+#list(APPEND EXTRA_COMPONENT_DIRS "../..")
+```
+
+The line is not needed as the _ttn-esp32_ component is in the local _components_ folder.
 
 
 ## Configure the frequency plan (region)
 
-The region and frequency plan must be configured according to your country and device. Currently, EU868, US915, AU921, AS923 and IN866 are supported.
+The region and frequency plan must be configured according to your country and device. Currently, EU868, US915, AU915, AS923, AS923_JP, KR920 and IN866 are supported.
 
 From the _hello_world_ directory, run:
 
 ```
-make menuconfig
+idf.py menuconfig
 ```
 
-In the menu, select `Component config --->` and then select `The Things Network --->`. Now select `TTN LoRa frequency / region (none) --->` and choose the correct frequency plan. Then select `Exit` several times and confirm that the new configuration should be saved.
+In the menu, select `Component config --->` and then select `The Things Network --->` (at the very bottom). Now select `TTN LoRa frequency / region (LoRa disabled) --->` and choose the correct frequency plan. Then select `Exit` several times and confirm that the new configuration should be saved.
 
 
 
@@ -118,87 +127,80 @@ See [Boards and Pins](Boards-and-Pins) for the pin configuration of popular boar
 Connect your device to the USB port and run:
 
 ```
-make flash monitor
+idf.py -p /dev/cu.usbserial build flash monitor
 ```
 
-The app should be built, copied to your device and the app's output should be shown in your terminal window:
+Instead of _/dev/cu.usbserial_, insert your serial port (on Windows it will look like _COM3_).
+
+The app should be built, uploaded to your device and the app's output should be shown in your terminal window:
 
 ```
-MacBook:hello_world user$ make flash monitor
-cc  -DCURSES_LOC="<curses.h>" -DKBUILD_NO_NLS -Wno-format-security  -DLOCALE -MD   -c -o mconf.o mconf.c
-flex -L -P zconf -o zconf.lex.c zconf.l
-bison -t -l -p zconf -o zconf.tab.c zconf.y
-sed -E "s/\\x0D$//" zconf.gperf | gperf -t --output-file zconf.hash.c -a -C -E -g -k '1,3,$' -p -t
-cc  -DCURSES_LOC="<curses.h>" -DKBUILD_NO_NLS -Wno-format-security  -DLOCALE -MD   -c -o zconf.tab.o zconf.tab.c
-lxdialog/check-lxdialog.sh -check cc  -DCURSES_LOC="<curses.h>" -DKBUILD_NO_NLS -Wno-format-security  -DLOCALE -MD -lncurses
-cc  -DCURSES_LOC="<curses.h>" -DKBUILD_NO_NLS -Wno-format-security  -DLOCALE -MD   -c -o lxdialog/checklist.o lxdialog/checklist.c
-cc  -DCURSES_LOC="<curses.h>" -DKBUILD_NO_NLS -Wno-format-security  -DLOCALE -MD   -c -o lxdialog/util.o lxdialog/util.c
+me@MacBook hello_world % idf.py build                                   
+Checking Python dependencies...
+Python requirements from /Users/me/Documents/ESP32/esp-idf/requirements.txt are satisfied.
+Executing action: all (aliases: build)
+Running ninja in directory /Users/me/Documents/hello_world/build
+Executing "ninja all"...
+[231/848] Building C object esp-idf/mqtt/CMakeFiles/__idf_mqtt.dir/esp-mqtt/lib/mqtt_msg.c.obj
+[848/848] Generating binary image from built executable
+esptool.py v2.8
+Generated /Users/me/Documents/hello_world/build/hello_world.bin
+Executing action: flash
+Running esptool.py in directory /Users/me/Documents/hello_world/build
+Executing "/Users/me/.espressif/python_env/idf4.0_py2.7_env/bin/python /Users/me/Documents/ESP32/esp-idf/components/esptool_py/esptool/esptool.py -p /dev/cu.usbserial-14440 -b 460800 --before default_reset --after hard_reset write_flash @flash_project_args"...
+esptool.py -p /dev/cu.usbserial-14440 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x8000 partition_table/partition-table.bin 0x1000 bootloader/bootloader.bin 0x10000 hello_world.bin
+esptool.py v2.8
+Serial port /dev/cu.usbserial-14440
+Connecting........__
+Detecting chip type... ESP32
 
 ...
-
-AR build/wpa_supplicant/libwpa_supplicant.a
-CC build/xtensa-debug-module/eri.o
-CC build/xtensa-debug-module/trax.o
-AR build/xtensa-debug-module/libxtensa-debug-module.a
-LD build/hello_world.elf
-esptool.py v2.1
-Flashing binaries to serial port /dev/cu.SLAB_USBtoUART (app at offset 0x10000)...
-esptool.py v2.1
-Connecting........_
-Chip is ESP32D0WDQ6 (revision (unknown 0xa))
-Uploading stub...
-Running stub...
-Stub running...
-Changing baud rate to 921600
-Changed.
-Configuring flash size...
-Auto-detected Flash size: 4MB
-Flash params set to 0x0220
-Compressed 19472 bytes to 11458...
-Wrote 19472 bytes (11458 compressed) at 0x00001000 in 0.1 seconds (effective 1124.0 kbit/s)...
-Hash of data verified.
-Compressed 206000 bytes to 108429...
-Wrote 206000 bytes (108429 compressed) at 0x00010000 in 2.2 seconds (effective 755.2 kbit/s)...
-Hash of data verified.
-Compressed 3072 bytes to 82...
-Wrote 3072 bytes (82 compressed) at 0x00008000 in 0.0 seconds (effective 3153.2 kbit/s)...
-Hash of data verified.
 
 Leaving...
-Hard resetting...
-MONITOR
---- idf_monitor on /dev/cu.SLAB_USBtoUART 115200 ---
+Hard resetting via RTS pin...
+Executing action: monitor
+Running idf_monitor in directory /Users/me/Documents/hello_world
+Executing "/Users/me/.espressif/python_env/idf4.0_py2.7_env/bin/python /Users/me/Documents/ESP32/esp-idf/tools/idf_monitor.py -p /dev/cu.usbserial-14440 -b 115200 /Users/me/Documents/hello_world/build/hello_world.elf -m '/Users/me/.espressif/python_env/idf4.0_py2.7_env/bin/python' '/Users/me/Documents/ESP32/esp-idf/tools/idf.py' '-p' '/dev/cu.usbserial-14440'"...
+--- idf_monitor on /dev/cu.usbserial-14440 115200 ---
 --- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
-eduler on�ets Jun  8 2016 00:22:57
+ets Jun  8 2016 00:22:57
 
-rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
 configsip: 0, SPIWP:0xee
 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
-mode:DIO, clock div:2
-load:0x3fff0018,len:4
-load:0x3fff001c,len:5612
-load:0x40078000,len:0
 
 ...
 
-I (231) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
-I (238) heap_init: At 400894A8 len 00016B58 (90 KiB): IRAM
-I (244) cpu_start: Pro cpu start user code
-I (262) cpu_start: Starting scheduler on PRO CPU.
+I (231) cpu_start: Starting app cpu, entry point is 0x400811ec
+0x400811ec: call_start_cpu1 at /Users/me/Documents/ESP32/esp-idf/components/esp32/cpu_start.c:271
+
+I (0) cpu_start: App cpu up.
+I (242) heap_init: Initializing. RAM available for dynamic allocation:
+I (249) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (255) heap_init: At 3FFB3770 len 0002C890 (178 KiB): DRAM
+I (261) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (267) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (274) heap_init: At 4008B878 len 00014788 (81 KiB): IRAM
+I (280) cpu_start: Pro cpu start user code
+I (298) spi_flash: detected chip: generic
+I (299) spi_flash: flash io: dio
+I (299) cpu_start: Starting scheduler on PRO CPU.
 I (0) cpu_start: Starting scheduler on APP CPU.
-I (429) ttn_hal: IO initialized
-I (429) ttn_hal: SPI initialized
-I (429) ttn_hal: Timer initialized
-I (479) ttn: Dev and app EUI and app key saved in NVS storage
+I (342) ttn_hal: IO initialized
+I (342) ttn_hal: SPI initialized
+I (342) ttn_hal: Timer initialized
 Joining...
-I (479) ttn: event EV_JOINING
-I (13359) ttn: event EV_JOINED
+I (372) ttn: event EV_JOINING
+I (3932) ttn: event EV_TXSTART
+I (8962) ttn: event EV_RXSTART
+I (9072) spi_master: Allocate RX buffer for DMA
+I (9072) ttn: event EV_JOINED
 Joined.
 Sending message...
-I (15449) ttn: event EV_TXCOMPLETE
-Message sent.
-Sending message...
-I (47539) ttn: event EV_TXCOMPLETE
+I (9072) ttn: event EV_TXSTART
+I (10122) ttn: event EV_RXSTART
+I (11112) ttn: event EV_RXSTART
+I (11172) ttn: event EV_TXCOMPLETE
 Message sent.
 ```
 
