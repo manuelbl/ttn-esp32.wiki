@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="709px" height="332px" viewBox="0 0 709 332" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g stroke="none" font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" stroke-width="1" fill="none" fill-rule="evenodd">
         <rect fill="#FFFFFF" x="0" y="0" width="709" height="332"></rect>
-        <g transform="translate(27, 201)">
+        <g transform="translate(27.000000, 201.000000)">
             <rect stroke="#979797" fill="#D8D8D8" x="0.5" y="0.5" width="178" height="105"></rect>
-            <text font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" fill="#000000">
+            <text fill="#000000">
                 <tspan x="60.4379883" y="59">App task</tspan>
             </text>
         </g>
-        <g transform="translate(581, 129)">
+        <g transform="translate(581.000000, 129.000000)">
             <rect stroke="#979797" fill="#D8D8D8" x="0.5" y="0.5" width="105" height="58"></rect>
-            <text font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" fill="#000000">
+            <text fill="#000000">
                 <tspan x="33.9379883" y="35">Timer</tspan>
             </text>
         </g>
-        <g transform="translate(581, 47)">
+        <g transform="translate(581.000000, 47.000000)">
             <rect stroke="#979797" fill="#D8D8D8" x="0.5" y="0.5" width="105" height="58"></rect>
-            <text font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" fill="#000000">
+            <text fill="#000000">
                 <tspan x="20.3310547" y="35">Interrupts</tspan>
             </text>
         </g>
-        <g transform="translate(311, 201)">
+        <g transform="translate(311.000000, 201.000000)">
             <rect stroke="#979797" fill="#D8D8D8" x="0.5" y="0.5" width="178" height="105"></rect>
-            <text font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" fill="#000000">
+            <text fill="#000000">
                 <tspan x="33.2070312" y="59">Background task</tspan>
             </text>
         </g>
-        <g transform="translate(218, 102)">
+        <g transform="translate(218.000000, 102.000000)">
             <g stroke="#000000">
                 <rect x="0.5" y="1.5" width="17" height="29"></rect>
                 <rect x="17.5" y="1.5" width="17" height="29"></rect>
@@ -35,31 +35,20 @@
                 <path d="M68.5,1.5 L80.5,1.5" stroke-linecap="square"></path>
                 <path d="M68.5,30.5 L80.5,30.5" stroke-linecap="square"></path>
             </g>
-            <text font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" fill="#000000">
+            <text fill="#000000">
                 <tspan x="19.6000977" y="46"> Caller</tspan>
                 <tspan x="20.3862305" y="63">queue</tspan>
             </text>
         </g>
-        <g transform="translate(433, 102)">
-            <g stroke="#000000">
-                <rect x="0.5" y="1.5" width="17" height="29"></rect>
-                <rect x="17.5" y="1.5" width="17" height="29"></rect>
-                <rect x="34.5" y="1.5" width="17" height="29"></rect>
-                <rect x="51.5" y="1.5" width="17" height="29"></rect>
-                <path d="M68.5,1.5 L80.5,1.5" stroke-linecap="square"></path>
-                <path d="M68.5,30.5 L80.5,30.5" stroke-linecap="square"></path>
-            </g>
-            <text font-family="Helvetica-Bold, Helvetica" font-size="14" font-weight="bold" fill="#000000">
-                <tspan x="0.162109375" y="46">Background</tspan>
-                <tspan x="20.3862305" y="63">queue</tspan>
-            </text>
-        </g>
-        <path d="M518,120 L533.516027,117.937743 L525.659811,106.349824 L518,120 Z M576.438842,79.1722915 L528.125412,111.927159 L527.297703,112.488318 L528.42002,114.143735 L529.247728,113.582576 L577.561158,80.8277085 L578.388867,80.2665502 L577.26655,78.6111332 L576.438842,79.1722915 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
-        <path d="M514,110 L528.052627,103.106258 L516.916583,94.6216534 L514,110 Z M529.204568,88.3939568 L521.015774,99.1417498 L520.40973,99.9371815 L522.000594,101.149268 L522.606637,100.353836 L530.795432,89.6060432 L531.401475,88.8106115 L529.810611,87.5985251 L529.204568,88.3939568 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
-        <path d="M517,123 L525.161984,136.355973 L532.581969,124.483997 L517,123 Z M573.529999,157.152002 L528.510117,129.014575 L527.662118,128.484576 L526.602121,130.180573 L527.450119,130.710572 L572.470001,158.847998 L573.317999,159.377997 L574.377997,157.682001 L573.529999,157.152002 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
-        <path d="M390,195 L402.368896,185.407795 L389.747574,179.34956 L390,195 Z M425.098477,119.567269 L394.684245,182.930252 L394.251514,183.831775 L396.05456,184.697237 L396.487291,183.795714 L426.901523,120.432731 L427.334254,119.531208 L425.531208,118.665746 L425.098477,119.567269 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
-        <path d="M300,118 L305.338669,132.713892 L314.974315,122.5574 L300,118 Z M378.68826,191.274536 L310.089981,126.194117 L309.364517,125.505857 L307.987996,126.956784 L308.71346,127.645045 L377.31174,192.725464 L378.037203,193.413724 L379.413724,191.962797 L378.68826,191.274536 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
-        <path d="M114,192 L129.381088,189.097908 L120.906979,177.953875 L114,192 Z M209.394707,118.203998 L123.654306,183.402427 L122.858304,184.00772 L124.068891,185.599725 L124.864893,184.994432 L210.605293,119.796002 L211.401296,119.190709 L210.190709,117.598704 L209.394707,118.203998 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
-        <path d="M97,188 C187.194591,81.3333333 302.92296,28 444.185106,28 C484.902546,28 511.629583,36.6784291 523.370151,51.8253366 C534.405109,66.0619118 536.968613,80.5197727 530.497314,88.5687154" stroke="#4A4A4A" stroke-width="2"></path>
+        <text fill="#000000">
+            <tspan x="388.044922" y="178">Task</tspan>
+            <tspan x="362.389648" y="195">notifications</tspan>
+        </text>
+        <path d="M488.976282,170.209895 L576.278755,79.3073195 L576.971436,78.5860749 L578.413925,79.9714359 L577.721245,80.6926805 L490.418771,171.595256 L494.746239,175.751339 L480,181 L484.648814,166.053812 L488.976282,170.209895 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
+        <path d="M486.689173,152.257913 L494.204568,142.393957 L494.810611,141.598525 L496.401475,142.810611 L495.795432,143.606043 L488.280037,153.469999 L493.052627,157.106258 L479,164 L481.916583,148.621653 L486.689173,152.257913 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
+        <path d="M492.805468,186.253698 L572.656636,157.060798 L573.595838,156.717433 L574.282567,158.595838 L573.343364,158.939202 L493.492197,188.132102 L495.552382,193.767316 L480,192 L490.745282,180.618484 L492.805468,186.253698 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
+        <path d="M308.411785,129.235741 L345.841178,187.459242 L346.381936,188.300421 L344.699579,189.381936 L344.158822,188.540758 L306.729428,130.317256 L301.682357,133.561802 L300,118 L313.458856,125.991196 L308.411785,129.235741 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
+        <path d="M124.53874,182.729889 L209.394707,118.203998 L210.190709,117.598704 L211.401296,119.190709 L210.605293,119.796002 L125.749327,184.321894 L129.381088,189.097908 L114,192 L120.906979,177.953875 L124.53874,182.729889 Z" fill="#4A4A4A" fill-rule="nonzero"></path>
+        <path d="M97,188 C171.379781,82.2903646 279.200745,29.4355469 420.462891,29.4355469 C476.949219,29.4355469 495.232422,53.7714844 503.652344,75.2871094 C509.943507,91.3630677 506.400391,129.828125 495.232422,142.648437" stroke="#4A4A4A" stroke-width="2"></path>
     </g>
 </svg>
