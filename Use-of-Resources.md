@@ -33,7 +33,7 @@ The pins *RXTX* and *RTS* are optional. The chip can be used without connecting 
 
 ### Timer
 
-To implement the LoRaWAN protocol, a timer is needed. The ESP32 has four timers. By default, timer 1 of timer group 0 is used. It can be changed by running `make menuconfig`.
+To implement the LoRaWAN protocol, a timer is needed. The library uses the [High Resolution Timer](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/esp_timer.html) of ESP-IDF.
 
 
 ### Background thread
