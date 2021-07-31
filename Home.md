@@ -6,7 +6,7 @@
 * [Using PlatformIO](https://github.com/manuelbl/ttn-esp32/wiki/Using-PlatformIO)
 * [Supported boards and pin configurations](Boards-and-Pins)
 * [Examples](Examples)
-* [API Documentation](API-Documentation)
+* [API Documentation](https://codecrete.net/ttn-esp32/) (not part of Wiki)
 * [Use of Resources](Use-of-Resources)
 * [AT Commands](AT-Commands)
 * [Component Setup](Component-Setup)
