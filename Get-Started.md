@@ -8,7 +8,7 @@ Install the ESP-IDF framework and toolchain if you haven't done so yet. See [ESP
 
 ## Create a new project
 
-Download and unzip _ttn-esp32_ from https://github.com/manuelbl/ttn-esp32/archive/master.zip
+Download and unzip _ttn-esp32_ from https://github.com/manuelbl/ttn-esp32/archive/master.zip. Rename the folder to _ttn-esp32_ if it is named otherwise after unzipping.
 
 Copy the folder _examples/hello_world_ to a new location. _hello_world_ will be your first TTN project.
 
@@ -36,6 +36,14 @@ In _CMakeLists.txt_ (in _hello_world_ folder, not sub folder), comment the follo
 ```
 
 The line is not needed as the _ttn-esp32_ component is in the local _components_ folder.
+
+## Set the target
+
+Set the target to the correct variant of the ESP32 chip (*esp32*, *esp32s2*, *esp32s3* etc.):
+
+```
+idf.py set-target esp32s2
+```
 
 
 ## Configure the frequency plan (region)
