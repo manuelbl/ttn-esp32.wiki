@@ -68,7 +68,7 @@ In the [TTN console](https://console.cloud.thethings.network/) go to your applic
 
 First select the brand, model etc. of your device in the section *Select the end device*.
 
-Then enter the data in the *Enter regisration data* section. First select the frequency plan of your region.
+Then enter the data in the *Enter registration data* section. First select the frequency plan of your region.
 
 The AppEUI (also called JoinEUI), the DevEUI and the AppKey should be provided by the device manufacturer. If so, enter them. If not, kill *Fill with zeros* for the AppEUI and click *Generate* for the DevEUI and AppKey.
 
